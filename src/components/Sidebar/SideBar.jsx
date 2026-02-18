@@ -63,8 +63,75 @@ const SideBar = ({ isOpen }) => {
                     icon={<LuMoveDown />}
                   ></Menu>
                 </li>
+              </>
+            )}
+            {Role === "Agent" && (
+              <>
+                <li>
+                  <Menu
+                    icon={<LuList />}
+                    name={"Transaction Management"}
+                    path={"/Transaction_Management"}
+                  ></Menu>
+                </li>
+              </>
+            )}
+            {Role === "Admin" && (
+              <>
+                <li>
+                  <Menu
+                    icon={<LuDatabase />}
+                    name={"User Management"}
+                    path={"User_Management"}
+                  ></Menu>
+                </li>
+                <li>
+                  <Menu
+                    icon={<FiMonitor />}
+                    name={"System Monitoring"}
+                    path={"System_Monitoring"}
+                  ></Menu>
+                </li>
+              </>
+            )}
+          </ul>
+        </div>
+        <div className="divider divider-accent">OR</div>
+        <div className="menu">
+          <ul className="ul space-y-4">
+            <li>
+              <Menu name={"Overview"} path={"/"} icon={<LuProjector />}></Menu>
+            </li>
+            {Role !== "Admin" && (
+              <li>
+                <Menu
+                  name={"Transactions"}
+                  path={"/Transactions"}
+                  icon={<LuHistory />}
+                ></Menu>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div className="menu">
+          <ul>
+            <li>
+              <button onClick={handleLogOut} className="btn btn-sm">
+                <BiLogOutCircle className="text-2xl text-red-600" /> LogOut
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-  return null;
+SideBar.propTypes = {
+  isOpen: PropTypes.bool,
+  toggleMenu: PropTypes.func,
 };
 
 export default SideBar;
