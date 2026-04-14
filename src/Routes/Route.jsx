@@ -53,8 +53,58 @@ const route = createBrowserRouter([
             <PrivateRoute>
               <CashOut></CashOut>
             </PrivateRoute>
-
-    ]
-  }
+          </IsUser>
+        ),
+      },
+      {
+        path: "/CashIn",
+        element: (
+          <IsUser>
+            <PrivateRoute>
+              <CashIn></CashIn>
+            </PrivateRoute>
+          </IsUser>
+        ),
+      },
+      {
+        path: "/Transaction_Management",
+        element: (
+          <IsAgent>
+            <PrivateRoute>
+              <Transaction_Management></Transaction_Management>
+            </PrivateRoute>
+          </IsAgent>
+        ),
+      },
+      {
+        path: "/User_Management",
+        element: (
+          <IsAdmin>
+            <PrivateRoute>
+              <User_Management></User_Management>
+            </PrivateRoute>
+          </IsAdmin>
+        ),
+      },
+      {
+        path: "/System_Monitoring",
+        element: (
+          <IsAdmin>
+            <PrivateRoute>
+              <System_Monitoring></System_Monitoring>
+            </PrivateRoute>
+          </IsAdmin>
+        ),
+      },
+    ],
+  },
+  {
+    path: "/Login",
+    element: <Login></Login>,
+  },
+  {
+    path: "/Register",
+    element: <Register></Register>,
+  },
 ]);
 export default route;
